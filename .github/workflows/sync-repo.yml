@@ -1,0 +1,24 @@
+name: sync-repo
+on:
+  push:
+    paths:
+      - '.github/workflows/sync-repo.yml'
+permissions:
+  contents: write
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch and verify archive
+        run: |
+          curl -fsSL -A 'Mozilla/5.0' 'https://tmpfiles.org/dl/1797507727.558c659d39fcb224/wOAYGXovPfqA/dq-repo.zip' -o /tmp/dq-repo.zip
+          echo "943b0d424ecc184b0c7ee0e0957d96d54b9b82a8782fc3d22b22f33b762aa303  /tmp/dq-repo.zip" | sha256sum -c -
+          unzip -o /tmp/dq-repo.zip -d .
+      - name: Commit files
+        run: |
+          git config user.name "auzzybuilds"
+          git config user.email "auzzybuilds@gmail.com"
+          git add -A
+          git commit -m "Add Prefect taxi ETL with data-quality gates, retries and alerts"
+          git push
