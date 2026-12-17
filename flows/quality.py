@@ -82,6 +82,12 @@ def month_bounds(month: str) -> tuple[pd.Timestamp, pd.Timestamp]:
     return start, end
 
 
+def days_in_month(month: str) -> int:
+    """Return the number of calendar days in a YYYY-MM month."""
+    start, end = month_bounds(month)
+    return int((end - start).days)
+
+
 def _has_columns(frame: pd.DataFrame, columns: list[str]) -> list[str]:
     return [column for column in columns if column not in frame.columns]
 
@@ -254,10 +260,12 @@ def run_raw_checks(
 def run_processed_checks(
     summary: pd.DataFrame,
     month: str,
-    expected_days: int = 31,
+    expected_days: int | None = None,
     min_clean_rows: int = 2_500_000,
 ) -> list[CheckResult]:
     """Run quality gates on the daily summary produced by the transform."""
+    if expected_days is None:
+        expected_days = days_in_month(month)
     results: list[CheckResult] = []
     start, end = month_bounds(month)
 

@@ -99,7 +99,7 @@ def extract_trips(
     return frame
 
 
-@task(retries=1, retry_delay_seconds=1)
+@task
 def validate_raw(
     frame: pd.DataFrame,
     month: str,
@@ -120,11 +120,11 @@ def validate_raw(
     return results
 
 
-@task(retries=1, retry_delay_seconds=1)
+@task
 def transform_and_validate(
     frame: pd.DataFrame,
     month: str,
-    expected_days: int = 31,
+    expected_days: int | None = None,
     min_clean_rows: int = 2_500_000,
 ) -> tuple[pd.DataFrame, dict[str, Any], list[CheckResult]]:
     """Filter and aggregate trips, then run quality gates on the summary."""
@@ -244,16 +244,16 @@ def taxi_etl_flow(
     processed_dir: str = str(DEFAULT_PROCESSED_DIR),
     reports_dir: str = str(DEFAULT_REPORTS_DIR),
     min_rows: int = 2_500_000,
-    expected_days: int = 31,
+    expected_days: int | None = None,
 ) -> dict[str, Any]:
     """Extract, validate, transform, validate again, and publish taxi metrics."""
     logger = get_run_logger()
     started = time.perf_counter()
     logger.info(
-        "Starting NYC taxi ETL for %s (min_rows=%d, expected_days=%d)",
+        "Starting NYC taxi ETL for %s (min_rows=%d, expected_days=%s)",
         month,
         min_rows,
-        expected_days,
+        expected_days if expected_days is not None else "auto",
     )
     try:
         trips = extract_trips(month, raw_dir=raw_dir, source_path=source_path)
@@ -300,7 +300,12 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--processed-dir", default=str(DEFAULT_PROCESSED_DIR))
     parser.add_argument("--reports-dir", default=str(DEFAULT_REPORTS_DIR))
     parser.add_argument("--min-rows", type=int, default=2_500_000)
-    parser.add_argument("--expected-days", type=int, default=31)
+    parser.add_argument(
+        "--expected-days",
+        type=int,
+        default=None,
+        help="Expected daily rows; defaults to the number of calendar days in the month",
+    )
     args = parser.parse_args(argv)
     try:
         taxi_etl_flow(

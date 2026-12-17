@@ -71,6 +71,17 @@ def test_processed_checks_pass_on_transformed_summary(good_trips) -> None:
     assert all(result.passed for result in results), [r for r in results if not r.passed]
 
 
+def test_processed_checks_default_expected_days_uses_calendar_month() -> None:
+    frame = make_trips(n=300, days=29, start="2024-02-01")
+    summary, stats = transform_trips(frame, "2024-02")
+    assert stats["days"] == 29
+    results = run_processed_checks(summary, "2024-02", min_clean_rows=100)
+    assert all(result.passed for result in results), [r for r in results if not r.passed]
+    row_check = next(result for result in results if result.name == "summary_row_count")
+    assert row_check.observed == "29 rows"
+    assert row_check.expectation == "exactly 29 daily rows"
+
+
 def test_processed_checks_fail_on_bad_summary(good_trips) -> None:
     summary, _ = transform_trips(good_trips, "2024-01")
     bad = summary.copy()
