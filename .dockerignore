@@ -1,0 +1,9 @@
+.venv
+.git
+.pytest_cache
+.prefect
+data
+reports
+tests
+__pycache__
+*.pyc

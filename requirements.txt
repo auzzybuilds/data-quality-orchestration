@@ -1,0 +1,4 @@
+prefect==3.9.8
+pandas==3.1.2
+pyarrow==26.0.1
+requests==2.34.2

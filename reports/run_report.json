@@ -1,0 +1,128 @@
+{
+  "month": "2024-01",
+  "generated_at": "2026-12-17T11:34:52.639369+00:00",
+  "source": "NYC TLC yellow taxi trip records",
+  "stats": {
+    "month": "2024-01",
+    "raw_rows": 2964624,
+    "clean_rows": 2927071,
+    "dropped_rows": 37553,
+    "dropped_pct": 1.267,
+    "kept_pct": 98.733,
+    "days": 31,
+    "total_fare": 54572364.01,
+    "total_tips": 9886855.97,
+    "total_amount": 80319516.57,
+    "avg_fare": 18.644,
+    "avg_distance": 3.2307,
+    "avg_duration_minutes": 15.6574,
+    "avg_tip_rate": 0.2311,
+    "avg_passengers": 1.3393,
+    "top_pickup_hour": 18,
+    "top_pickup_hour_trips": 210103
+  },
+  "raw_checks": [
+    {
+      "name": "required_columns",
+      "passed": true,
+      "observed": "19 columns",
+      "expectation": "all 19 TLC columns present"
+    },
+    {
+      "name": "row_count",
+      "passed": true,
+      "observed": "2,964,624 rows",
+      "expectation": ">= 2,500,000 rows"
+    },
+    {
+      "name": "pickup_within_month",
+      "passed": true,
+      "observed": "99.9994% inside 2024-01",
+      "expectation": ">= 99.9% of pickups inside month"
+    },
+    {
+      "name": "key_null_rate",
+      "passed": true,
+      "observed": "max 0.0000% (tpep_pickup_datetime)",
+      "expectation": "<= 0.1% nulls in key columns"
+    },
+    {
+      "name": "fare_range",
+      "passed": true,
+      "observed": "99.9902% in [-100, 1000]",
+      "expectation": ">= 99.5% of fares in [-100, 1000]"
+    },
+    {
+      "name": "distance_range",
+      "passed": true,
+      "observed": "99.9992% in [0, 500]",
+      "expectation": ">= 99.9% of distances in [0, 500] miles"
+    },
+    {
+      "name": "dropoff_after_pickup",
+      "passed": true,
+      "observed": "99.9981% with dropoff >= pickup",
+      "expectation": ">= 99.9% with dropoff >= pickup"
+    },
+    {
+      "name": "location_ids",
+      "passed": true,
+      "observed": "PULocationID: 0 null, 0 outside range; DOLocationID: 0 null, 0 outside range",
+      "expectation": "all IDs in [1, 265] with no nulls"
+    },
+    {
+      "name": "passenger_count",
+      "passed": true,
+      "observed": "4.7278% null, 0 outside [0, 9]",
+      "expectation": "<= 10% nulls and all non-null values in [0, 9]"
+    },
+    {
+      "name": "avg_fare",
+      "passed": true,
+      "observed": "mean fare $18.18",
+      "expectation": "mean fare between $10 and $40"
+    }
+  ],
+  "processed_checks": [
+    {
+      "name": "summary_columns",
+      "passed": true,
+      "observed": "9 columns",
+      "expectation": "all 9 summary columns present"
+    },
+    {
+      "name": "summary_row_count",
+      "passed": true,
+      "observed": "31 rows",
+      "expectation": "exactly 31 daily rows"
+    },
+    {
+      "name": "no_nulls_summary",
+      "passed": true,
+      "observed": "0 null cells",
+      "expectation": "0 null cells"
+    },
+    {
+      "name": "trips_total",
+      "passed": true,
+      "observed": "2,927,071 clean trips",
+      "expectation": ">= 2,500,000 clean trips"
+    },
+    {
+      "name": "avg_fare_plausible",
+      "passed": true,
+      "observed": "weighted mean fare $18.64",
+      "expectation": "weighted mean fare between $10 and $40"
+    },
+    {
+      "name": "dates_in_month",
+      "passed": true,
+      "observed": "31 unique days, 0 outside 2024-01",
+      "expectation": "31 unique days inside 2024-01"
+    }
+  ],
+  "outputs": {
+    "daily_summary": "daily_summary_2024-01.parquet",
+    "report": "run_report.json"
+  }
+}
