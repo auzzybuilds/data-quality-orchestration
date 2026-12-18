@@ -111,3 +111,7 @@ data-quality-orchestration/
 ├── requirements-dev.txt
 └── pyproject.toml
 ```
+
+## License
+
+MIT © 2026 Auzzy. See [LICENSE](LICENSE).
